@@ -1,5 +1,5 @@
-This project stores CAD files and code used to recreate the SRI International Taurus robot,
-using NVIDIA Isaac Sim and Peter Corke's Toolbox
+This project stores CAD files and code used to create an approximate model of the SRI International Taurus robot,
+using NVIDIA Isaac Sim and Peter Corke's Toolbox to simulate motion and kinematics.
 
 Images and Image Processing information go in the Images folder
 
