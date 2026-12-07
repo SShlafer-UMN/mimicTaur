@@ -1,1 +1,25 @@
-IsaacSim content goes here
+MimicTaurus - Isaac Sim Team
+Project: To implement an approximated version of the Taurus surgical robot to the NVIDIA Isaac Sim and control it.
+
+Trial #1 - Importing a 1DOF URDF to Isaac -----------------------------------------------------------------------------
+
+  - The process itself was relatively simple. It illustrated the requirements for the USD format: 
+      kinematic chain, meshes, weights, inertias, and joint limits (for position and effort)
+  TAKEAWAY: Importing the 1DOF sample robot seemed surprisingly compute-heavy. We will try to use a cluster next time 
+    around to prevent our personal computers from rough use.
+
+Trial #2 - Importing left-side sample URDF to Isaac -------------------------------------------------------------------
+
+  - After progress on CAD and figuring out the kinematic chain, we attempted to import this URDF into Isaac Sim to 
+    test whether it was ready for simulation and check what aspects we might need to fix/address in the export process.
+  - The file initially had no meshes, so importing it returned errors since there was nothing to be visualized. 
+  - Claude provided sample meshes, after which we realized the joints were all locked in place 
+    (0 joint effort, 0 joint limits)
+  - Eventually, by hand-editing the URDF XML file, we managed to establish parameters for the joints and links that 
+    produced some motion when gravity was accounted for.
+  TAKEAWAY: Go back to fix the URDF file, the import process seems straight forward, and the bindings will likely have 
+    to be done using a script - so look into that.
+
+Trial #3 - Importing full URDF to Isaac -------------------------------------------------------------------------------
+
+
