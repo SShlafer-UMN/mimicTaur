@@ -1,0 +1,30 @@
+Made from Full_URDF_Attempt_3/urdf/Full_URDF_Attempt_3.urdf
+
+L_FAtoW: mesh removed, mass 0.58301 kg -> 0.001 kg
+L_W1toW2: mesh removed, mass 0.025408 kg -> 0.001 kg
+R_FAtoW: mesh removed, mass 0.58301 kg -> 0.001 kg
+R_W1toW2: mesh removed, mass 14.647 kg -> 0.001 kg
+joint q1L renamed qL1
+joint q2L renamed qL2
+joint q3L renamed qL3
+joint q4L renamed qL4
+joint q5L renamed qL5
+joint q6L renamed qL6
+joint q7L renamed qL7
+joint q2R renamed qR2
+joint q3R renamed qR3
+qR3: continuous -> revolute
+joint q4R renamed qR4
+qR4: limits 1.57..1.57 rad -> -1.5708..1.5708 rad
+joint q5R renamed qR5
+qR5: limits 1.57..-1.57 rad -> -1.5708..1.5708 rad
+joint q6R renamed qR6
+qR6: limits 1.57..-1.57 rad -> -1.5708..1.5708 rad
+joint q7R renamed qR7
+qR7: limits 1.57..-1.57 rad -> -1.5708..1.5708 rad
+qL3: tilted axis [0.992, -0.125, 0.0] -> joint frame turned, axis now 0 0 1
+qL4: tilted axis [-0.988, 0.0, 0.155] -> joint frame turned, axis now 0 0 1
+qL7: tilted axis [0.0, -0.723, -0.69] -> joint frame turned, axis now 0 0 1
+qR3: tilted axis [0.997, 0.081, 0.0] -> joint frame turned, axis now 0 0 1
+qR4: tilted axis [0.983, 0.0, -0.185] -> joint frame turned, axis now 0 0 1
+qR6: tilted axis [0.166, 0.0, -0.986] -> joint frame turned, axis now 0 0 1
