@@ -1,34 +1,34 @@
-Loaded /workspace/taurus/Taurus_USD/usd/taurus.usd
+Loaded /workspace/taurus/Taurus_USD_v2/usd/taurus.usd
 15 joints, 16 bodies
 joints: ['q1R', 'qHead', 'qL1', 'qR2', 'qL2', 'qR3', 'qL3', 'qR4', 'qL4', 'qR5', 'qL5', 'qR6', 'qL6', 'qR7', 'qL7']
 bodies: ['Base_Link', 'R_TtoS', 'Head', 'L_TtoS', 'R_StoUA', 'L_StoUA', 'R_UAtoE', 'L_UAtoE', 'R_EtoFA', 'L_EtoFA', 'R_FAtoW', 'L_FAtoW', 'R_WtoW1', 'L_WtoW1', 'R_W1toW2', 'L_W1toW2']
 
 === Scale check (distance from Base_Link, metres) ===
-  L_W1toW2     0.856 m
-  R_W1toW2     0.387 m
+  L_W1toW2     1.104 m
+  R_W1toW2     1.105 m
   Head         0.000 m
   (surgical arm reach should be a few tenths of a metre; thousands means mm treated as m)
 
 === Sag check (zero pose held 1 s under gravity) ===
-  max drift 1.47 deg at qL4
+  max drift 2.24 deg at qL1
   (near 0 is good; tens of degrees means the drive gains are too weak)
 
 === Per-joint test ===
 joint     target  reached    err  moved links  -> verdict
-q1R         30.0     29.2    0.8   7   wobble  1.5 deg  -> PASS
-qHead       30.0     30.3    0.3   1   wobble  1.5 deg  -> PASS
-qL1         30.0     29.5    0.5   7   wobble  1.6 deg  -> PASS
-qR2         30.0     30.0    0.0   6   wobble  1.5 deg  -> PASS
-qL2         30.0     29.6    0.4   6   wobble  1.6 deg  -> PASS
-qR3         30.0     29.9    0.1   5   wobble  1.5 deg  -> PASS
-qL3         30.0     30.0    0.0   5   wobble  1.5 deg  -> PASS
-qR4         30.0     30.0    0.0   4   wobble  1.5 deg  -> PASS
-qL4         30.0     31.6    1.6   4   wobble  1.2 deg  -> PASS
-qR5         30.0     30.0    0.0   3   wobble  1.5 deg  -> PASS
-qL5         30.0     30.1    0.1   3   wobble  1.5 deg  -> PASS
-qR6         30.0     30.0    0.0   2   wobble  1.5 deg  -> PASS
-qL6         30.0     30.0    0.0   2   wobble  1.5 deg  -> PASS
-qR7         30.0     30.0    0.0   1   wobble  1.5 deg  -> PASS
-qL7         30.0     30.0    0.0   1   wobble  1.5 deg  -> PASS
+q1R         30.0     31.7    1.7   7   wobble  2.2 deg  -> PASS
+qHead       30.0     30.0    0.0   1   wobble  2.2 deg  -> PASS
+qL1         30.0     28.1    1.9   7   wobble  2.0 deg  -> PASS
+qR2         30.0     30.0    0.0   6   wobble  2.2 deg  -> PASS
+qL2         30.0     30.1    0.1   6   wobble  3.9 deg  -> PASS
+qR3         30.0     29.4    0.6   5   wobble  2.2 deg  -> PASS
+qL3         30.0     31.4    1.4   5   wobble  2.2 deg  -> PASS
+qR4         30.0     30.0    0.0   4   wobble  2.2 deg  -> PASS
+qL4         30.0     30.0    0.0   4   wobble  2.4 deg  -> PASS
+qR5         30.0     29.6    0.4   3   wobble  2.2 deg  -> PASS
+qL5         30.0     30.4    0.4   3   wobble  2.1 deg  -> PASS
+qR6         30.0     30.0    0.0   2   wobble  2.2 deg  -> PASS
+qL6         30.0     30.2    0.2   2   wobble  2.2 deg  -> PASS
+qR7         30.0     30.0    0.0   1   wobble  2.2 deg  -> PASS
+qL7         30.0     30.0    0.0   1   wobble  2.2 deg  -> PASS
 
 Summary: 15/15 joints PASS
