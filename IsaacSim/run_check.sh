@@ -8,7 +8,7 @@ set -euo pipefail
 MODE="${1:-headless}"
 PROJ="$HOME/mimicTaur/IsaacSim"
 SIF="$PROJ/isaac-lab_2.3.2.sif"
-USD_REL="Taurus_USD/usd/taurus.usd"
+USD_REL="Taurus_USD_v4/usd/taurus.usd"
 
 LOCAL="/scratch.local/$USER/taurus-isaac"
 CACHE="$LOCAL/isaac-cache"
@@ -57,7 +57,7 @@ apptainer exec --nv \
     "$SIF" \
     /isaac-sim/python.sh /workspace/taurus/check_taurus_usd.py "${EXTRA[@]}" \
         --usd "/workspace/taurus/$USD_REL" \
-        --report /workspace/taurus/Taurus_USD/joint_check_report.txt
+        --report /workspace/taurus/Taurus_USD_v4/joint_check_report.txt
 
 echo
-echo "Report: $PROJ/Taurus_USD/joint_check_report.txt"
+echo "Report: $PROJ/Taurus_USD_v4/joint_check_report.txt"

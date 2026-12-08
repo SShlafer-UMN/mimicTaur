@@ -5,7 +5,7 @@ set -euo pipefail
 
 PROJ="$HOME/mimicTaur/IsaacSim"                  # folder holding this script + Taurus_USD
 SIF="$PROJ/isaac-lab_2.3.2.sif"                  # symlink (see step 1 of the instructions)
-URDF_REL="Taurus_USD/taurus.urdf"                # output of prep_urdf.py, relative to PROJ
+URDF_REL="Taurus_USD_v4/taurus.urdf"                # output of prep_urdf.py, relative to PROJ
 
 LOCAL="/scratch.local/$USER/taurus-isaac"        # node-local, writable
 CACHE="$LOCAL/isaac-cache"
@@ -48,4 +48,4 @@ apptainer exec --nv \
     "$SIF" \
     /isaac-sim/python.sh /workspace/taurus/convert_urdf_to_usd.py --headless \
         --urdf "/workspace/taurus/$URDF_REL" \
-        --usd_dir /workspace/taurus/Taurus_USD/usd
+        --usd_dir /workspace/taurus/Taurus_USD_v4/usd

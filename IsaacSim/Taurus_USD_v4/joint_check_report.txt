@@ -1,0 +1,35 @@
+Loaded /workspace/taurus/Taurus_USD_v4/usd/taurus.usd
+15 joints, 16 bodies
+joints: ['qHead', 'qL1', 'qR1', 'qL2', 'qR2', 'qL3', 'qR3', 'qL4', 'qR4', 'qL5', 'qR5', 'qL6', 'qR6', 'qL7', 'qR7']
+bodies: ['Base_Link', 'Head', 'L_TtoS', 'R_TtoS', 'L_StoUA', 'R_StoUA', 'L_UAtoE', 'R_UAtoE', 'L_EtoFA', 'R_EtoFA', 'L_FAtoW', 'R_FAtoW', 'L_WtoW1', 'R_WtoW1', 'L_W1toW2', 'R_W1toW2']
+
+=== Scale check (distance from Base_Link, metres) ===
+  L_W1toW2     0.374 m
+  R_W1toW2     0.221 m
+  Head         0.000 m
+  (surgical arm reach should be a few tenths of a metre; thousands means mm treated as m)
+
+=== Sag check (zero pose held 1 s under gravity) ===
+  max drift 0.53 deg at qL1
+  (near 0 is good; tens of degrees means the drive gains are too weak)
+
+=== Per-joint test ===
+joint     target  reached    err  moved links  -> verdict
+qHead       30.0     30.3    0.3   1   wobble  0.5 deg  -> PASS
+qL1         30.0     30.5    0.5   7   wobble  0.5 deg  -> PASS
+qR1         30.0     30.4    0.4   7   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+qL2         30.0     30.0    0.0   6   wobble  0.5 deg  -> PASS
+qR2         30.0     30.0    0.0   6   wobble  0.5 deg  -> PASS
+qL3         30.0     30.1    0.1   5   wobble  0.5 deg  -> PASS
+qR3         30.0     29.9    0.1   5   wobble  0.5 deg  -> PASS
+qL4         30.0     30.0    0.0   4   wobble  0.6 deg  -> PASS
+qR4         30.0     30.0    0.0   4   wobble  0.5 deg  -> PASS
+qL5         30.0     30.0    0.0   3   wobble  0.5 deg  -> PASS
+qR5         30.0     30.0    0.0   3   wobble  0.5 deg  -> PASS
+qL6         30.0     30.0    0.0   2   wobble  0.5 deg  -> PASS
+qR6         30.0     30.0    0.0   2   wobble  0.5 deg  -> PASS
+qL7         30.0     30.0    0.0   1   wobble  0.5 deg  -> PASS
+qR7         30.0     30.0    0.0   1   wobble  0.5 deg  -> PASS
+
+Summary: 14/15 joints PASS
+Needs a look: qR1
