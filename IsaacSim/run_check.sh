@@ -8,7 +8,7 @@ set -euo pipefail
 MODE="${1:-headless}"
 PROJ="$HOME/mimicTaur/IsaacSim"
 SIF="$PROJ/isaac-lab_2.3.2.sif"
-USD_REL="Taurus_USD_v4/usd/taurus.usd"
+USD_REL="Taurus_USD_v5/usd/taurus.usd"
 
 LOCAL="/scratch.local/$USER/taurus-isaac"
 CACHE="$LOCAL/isaac-cache"

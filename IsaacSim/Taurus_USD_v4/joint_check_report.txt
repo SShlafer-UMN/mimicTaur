@@ -1,35 +1,33 @@
-Loaded /workspace/taurus/Taurus_USD_v4/usd/taurus.usd
+Loaded /workspace/taurus/Taurus_USD_v5/usd/taurus.usd
 15 joints, 16 bodies
-joints: ['qHead', 'qL1', 'qR1', 'qL2', 'qR2', 'qL3', 'qR3', 'qL4', 'qR4', 'qL5', 'qR5', 'qL6', 'qR6', 'qL7', 'qR7']
-bodies: ['Base_Link', 'Head', 'L_TtoS', 'R_TtoS', 'L_StoUA', 'R_StoUA', 'L_UAtoE', 'R_UAtoE', 'L_EtoFA', 'R_EtoFA', 'L_FAtoW', 'R_FAtoW', 'L_WtoW1', 'R_WtoW1', 'L_W1toW2', 'R_W1toW2']
+joints: ['q1L', 'qHead', 'qR1', 'q2L', 'q2R', 'q3L', 'q3R', 'q4L', 'q4R', 'q5L', 'q5R', 'q6L', 'q6R', 'q7L', 'q7R']
+bodies: ['Base_Link', 'L_Shoulder', 'Head', 'R_Shoulder', 'L_UpperArm', 'R_UpperArm', 'L_Elbow', 'R_Elbow', 'L_Forearm', 'R_Forearm', 'L_WristBase', 'R_WristBase', 'L_WristCylinder', 'R_WristCylinder', 'L_Grippers', 'R_Grippers']
 
 === Scale check (distance from Base_Link, metres) ===
-  L_W1toW2     0.374 m
-  R_W1toW2     0.221 m
   Head         0.000 m
   (surgical arm reach should be a few tenths of a metre; thousands means mm treated as m)
 
 === Sag check (zero pose held 1 s under gravity) ===
-  max drift 0.53 deg at qL1
+  max drift 0.50 deg at q1L
   (near 0 is good; tens of degrees means the drive gains are too weak)
 
 === Per-joint test ===
 joint     target  reached    err  moved links  -> verdict
-qHead       30.0     30.3    0.3   1   wobble  0.5 deg  -> PASS
-qL1         30.0     30.5    0.5   7   wobble  0.5 deg  -> PASS
+q1L         30.0     30.4    0.4   7   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+qHead       30.0     30.0    0.0   1   wobble  0.5 deg  -> PASS
 qR1         30.0     30.4    0.4   7   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
-qL2         30.0     30.0    0.0   6   wobble  0.5 deg  -> PASS
-qR2         30.0     30.0    0.0   6   wobble  0.5 deg  -> PASS
-qL3         30.0     30.1    0.1   5   wobble  0.5 deg  -> PASS
-qR3         30.0     29.9    0.1   5   wobble  0.5 deg  -> PASS
-qL4         30.0     30.0    0.0   4   wobble  0.6 deg  -> PASS
-qR4         30.0     30.0    0.0   4   wobble  0.5 deg  -> PASS
-qL5         30.0     30.0    0.0   3   wobble  0.5 deg  -> PASS
-qR5         30.0     30.0    0.0   3   wobble  0.5 deg  -> PASS
-qL6         30.0     30.0    0.0   2   wobble  0.5 deg  -> PASS
-qR6         30.0     30.0    0.0   2   wobble  0.5 deg  -> PASS
-qL7         30.0     30.0    0.0   1   wobble  0.5 deg  -> PASS
-qR7         30.0     30.0    0.0   1   wobble  0.5 deg  -> PASS
+q2L         30.0     30.0    0.0   6   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q2R         30.0     30.0    0.0   6   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q3L         30.0     30.1    0.1   5   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q3R         30.0     29.9    0.1   5   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q4L         30.0     30.0    0.0   4   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q4R         30.0     30.0    0.0   4   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q5L         30.0     30.0    0.0   3   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q5R          1.1      0.0    1.1   0   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q6L         30.0     30.0    0.0   2   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q6R          1.1      0.0    1.1   0   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q7L         30.0     30.0    0.0   1   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
+q7R          1.1      0.0    1.1   0   wobble  0.5 deg  -> CHECK  (link names differ from URDF; compare by eye)
 
-Summary: 14/15 joints PASS
-Needs a look: qR1
+Summary: 1/15 joints PASS
+Needs a look: q1L, qR1, q2L, q2R, q3L, q3R, q4L, q4R, q5L, q5R, q6L, q6R, q7L, q7R
