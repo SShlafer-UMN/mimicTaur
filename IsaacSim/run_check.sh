@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 # Run check_taurus_usd.py inside the Isaac Lab container.
-#   ./run_check.sh        headless check, writes Taurus_USD/joint_check_report.txt
-#   ./run_check.sh gui    same, then opens a window and waves the joints
-#                         (run from an Open OnDemand Desktop terminal)
+#   VER=5 ./run_check.sh        headless check, writes Taurus_USD_v5/joint_check_report.txt
+#   VER=5 ./run_check.sh gui    same, then opens a window and waves the joints
+#                               (run from an Open OnDemand Desktop terminal)
+# Edit PROJ / SIF / LOCAL below only if your folders differ.
 set -euo pipefail
 
+VER="${VER:?Set the version number, for example:  VER=5 ./run_check.sh}"
 MODE="${1:-headless}"
 PROJ="$HOME/mimicTaur/IsaacSim"
 SIF="$PROJ/isaac-lab_2.3.2.sif"
-USD_REL="Taurus_USD_v7/usd/taurus.usd"
+USD_DIR="Taurus_USD_v$VER"
+USD_REL="$USD_DIR/usd/taurus.usd"
+URDF_REL="$USD_DIR/taurus.urdf"                  # the check reads the link tree from this file
 
 LOCAL="/scratch.local/$USER/taurus-isaac"
 CACHE="$LOCAL/isaac-cache"
@@ -21,7 +25,8 @@ export ACCEPT_EULA=Y
 
 command -v apptainer >/dev/null || { echo "Error: Apptainer not available." >&2; exit 1; }
 [[ -s "$SIF" ]] || { echo "Error: missing or empty $SIF" >&2; exit 1; }
-[[ -f "$PROJ/$USD_REL" ]] || { echo "Error: missing $PROJ/$USD_REL (run run_convert.sh first)" >&2; exit 1; }
+[[ -f "$PROJ/$USD_REL" ]] || { echo "Error: missing $PROJ/$USD_REL (run VER=$VER ./run_convert.sh first)" >&2; exit 1; }
+[[ -f "$PROJ/$URDF_REL" ]] || { echo "Error: missing $PROJ/$URDF_REL" >&2; exit 1; }
 [[ -f "$PROJ/check_taurus_usd.py" ]] || { echo "Error: missing check_taurus_usd.py in $PROJ" >&2; exit 1; }
 
 EXTRA=()
@@ -38,7 +43,7 @@ if [[ ! -f "$OVERLAY" ]]; then
     apptainer overlay create --size 16384 --sparse "$OVERLAY"
 fi
 
-echo "Node: $(hostname)  mode: $MODE"
+echo "Node: $(hostname)  mode: $MODE  version: $VER"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader || true
 
 apptainer exec --nv \
@@ -55,9 +60,10 @@ apptainer exec --nv \
     --bind "$CACHE/data:$HOME/.local/share/ov/data" \
     --bind "$CACHE/documents:$HOME/Documents" \
     "$SIF" \
-    /isaac-sim/python.sh /workspace/taurus/check_taurus_usd.py "${EXTRA[@]}" \
+    /isaac-sim/python.sh /workspace/taurus/check_taurus_usd.py ${EXTRA[@]+"${EXTRA[@]}"} \
         --usd "/workspace/taurus/$USD_REL" \
-        --report /workspace/taurus/Taurus_USD_v7/joint_check_report.txt
+        --urdf "/workspace/taurus/$URDF_REL" \
+        --report "/workspace/taurus/$USD_DIR/joint_check_report.txt"
 
 echo
-echo "Report: $PROJ/Taurus_USD_v4/joint_check_report.txt"
+echo "Report: $PROJ/$USD_DIR/joint_check_report.txt"

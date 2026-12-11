@@ -66,6 +66,9 @@ for prim in stage.Traverse():
     d = drive.GetDampingAttr().Get() if drive else None
     print(f"{str(prim.GetPath()):70s} {lo:8.1f} {hi:8.1f}  {k}  {d}")
     count += 1
-print(f"\n{count} revolute joints (limits are in DEGREES in USD). Expected 15.")
+import xml.etree.ElementTree as _ET
+_exp = sum(1 for j in _ET.parse(args.urdf).getroot().findall("joint") if j.get("type") != "fixed")
+print(f"\n{count} revolute joints in USD (limits are in DEGREES). URDF has {_exp} non-fixed joints."
+      + ("" if count == _exp else "  <-- MISMATCH, check the URDF joint types"))
 
 simulation_app.close()

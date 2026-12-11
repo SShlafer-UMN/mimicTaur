@@ -20,6 +20,7 @@ from isaaclab.app import AppLauncher
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--usd", required=True, help="path to taurus.usd")
+parser.add_argument("--urdf", required=True, help="cleaned taurus.urdf (gives the link tree)")
 parser.add_argument("--report", default="joint_check_report.txt")
 parser.add_argument("--target_deg", type=float, default=30.0, help="test angle per joint")
 parser.add_argument("--steps", type=int, default=240, help="physics steps per move")
@@ -33,15 +34,33 @@ import isaaclab.sim as sim_utils  # noqa: E402
 from isaaclab.actuators import ImplicitActuatorCfg  # noqa: E402
 from isaaclab.assets import Articulation, ArticulationCfg  # noqa: E402
 
-# ----- kinematic chains, taken from the URDF (joint k moves link k and all later ones)
-LEFT = ["L_TtoS", "L_StoUA", "L_UAtoE", "L_EtoFA", "L_FAtoW", "L_WtoW1", "L_W1toW2"]
-RIGHT = ["R_TtoS", "R_StoUA", "R_UAtoE", "R_EtoFA", "R_FAtoW", "R_WtoW1", "R_W1toW2"]
-EXPECTED_MOVED = {}
-for k, name in enumerate(["qL1", "qL2", "qL3", "qL4", "qL5", "qL6", "qL7"]):
-    EXPECTED_MOVED[name] = set(LEFT[k:])
-for k, name in enumerate(["q1R", "qR2", "qR3", "qR4", "qR5", "qR6", "qR7"]):
-    EXPECTED_MOVED[name] = set(RIGHT[k:])
-EXPECTED_MOVED["qHead"] = {"Head"}
+# ----- kinematic tree, read from the cleaned URDF (a joint moves its child link and all descendants)
+def parse_urdf(path):
+    import xml.etree.ElementTree as ET
+    root = ET.parse(path).getroot()
+    kids, children, joints = {}, set(), []
+    for j in root.findall("joint"):
+        p = j.find("parent").get("link")
+        c = j.find("child").get("link")
+        kids.setdefault(p, []).append(c)
+        children.add(c)
+        if j.get("type") != "fixed":
+            joints.append((j.get("name"), c))
+    links = [l.get("name") for l in root.findall("link")]
+
+    def below(link):
+        out = {link}
+        for c in kids.get(link, []):
+            out |= below(c)
+        return out
+
+    expected = {name: below(child) for name, child in joints}
+    roots = [l for l in links if l not in children]
+    leaves = [l for l in links if l not in kids]
+    return expected, (roots[0] if roots else None), leaves
+
+
+EXPECTED_MOVED, ROOT_LINK, LEAF_LINKS = parse_urdf(args.urdf)
 
 # A joint turned by ~30 deg rotates every downstream link by ~30 deg. Upstream links only
 # wobble a degree or two (finite drive stiffness under gravity), so 10 deg separates them.
@@ -112,9 +131,9 @@ zero = torch.zeros(n_joints, device=dev)
 hold(zero)
 settle(int(1.0 / SIM_DT))
 sag_deg = torch.rad2deg((robot.data.joint_pos[0] - zero).abs())
-base_pos = robot.data.body_pos_w[0, body_names.index("Base_Link")] if "Base_Link" in body_names else None
-say("\n=== Scale check (distance from Base_Link, metres) ===")
-for tip in ("L_W1toW2", "R_W1toW2", "Head"):
+base_pos = robot.data.body_pos_w[0, body_names.index(ROOT_LINK)] if ROOT_LINK in body_names else None
+say(f"\n=== Scale check (distance from {ROOT_LINK}, metres) ===")
+for tip in LEAF_LINKS:
     if tip in body_names and base_pos is not None:
         d = torch.linalg.norm(robot.data.body_pos_w[0, body_names.index(tip)] - base_pos).item()
         say(f"  {tip:10s} {d:7.3f} m")

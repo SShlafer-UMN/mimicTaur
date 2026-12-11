@@ -1,11 +1,18 @@
 #!/usr/bin/env bash
 # Run the URDF -> USD conversion inside the Isaac Lab container (no GUI needed).
-# Adapted from run_mira_gui.sh. Edit the three paths below if yours differ.
+# Adapted from run_mira_gui.sh.
+#
+#   VER=5 ./run_convert.sh        converts Taurus_USD_v5/taurus.urdf
+#                                 -> Taurus_USD_v5/usd/taurus.usd
+#
+# Edit PROJ / SIF / LOCAL below only if your folders differ.
 set -euo pipefail
 
-PROJ="$HOME/mimicTaur/IsaacSim"                  # folder holding this script + Taurus_USD
-SIF="$PROJ/isaac-lab_2.3.2.sif"                  # symlink (see step 1 of the instructions)
-URDF_REL="Attempt_7/taurus.urdf"                # output of prep_urdf.py, relative to PROJ
+VER="${VER:?Set the version number, for example:  VER=5 ./run_convert.sh}"
+PROJ="$HOME/mimicTaur/IsaacSim"                  # folder holding this script + the Taurus_USD_vX folders
+SIF="$PROJ/isaac-lab_2.3.2.sif"                  # symlink to the container image
+USD_DIR="Taurus_USD_v$VER"
+URDF_REL="$USD_DIR/taurus.urdf"                  # written by prep_urdf.py, relative to PROJ
 
 LOCAL="/scratch.local/$USER/taurus-isaac"        # node-local, writable
 CACHE="$LOCAL/isaac-cache"
@@ -18,7 +25,7 @@ export ACCEPT_EULA=Y
 
 command -v apptainer >/dev/null || { echo "Error: Apptainer not available." >&2; exit 1; }
 [[ -s "$SIF" ]] || { echo "Error: missing or empty $SIF" >&2; exit 1; }
-[[ -f "$PROJ/$URDF_REL" ]] || { echo "Error: missing $PROJ/$URDF_REL" >&2; exit 1; }
+[[ -f "$PROJ/$URDF_REL" ]] || { echo "Error: missing $PROJ/$URDF_REL (run prep_urdf.py with --dst $USD_DIR first)" >&2; exit 1; }
 [[ -f "$PROJ/convert_urdf_to_usd.py" ]] || { echo "Error: missing convert_urdf_to_usd.py in $PROJ" >&2; exit 1; }
 
 mkdir -p "$APPTAINER_TMPDIR" "$APPTAINER_CACHEDIR" \
@@ -29,7 +36,7 @@ if [[ ! -f "$OVERLAY" ]]; then
     apptainer overlay create --size 16384 --sparse "$OVERLAY"
 fi
 
-echo "Node: $(hostname)"
+echo "Node: $(hostname)   version: $VER"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader || true
 
 apptainer exec --nv \
@@ -48,4 +55,4 @@ apptainer exec --nv \
     "$SIF" \
     /isaac-sim/python.sh /workspace/taurus/convert_urdf_to_usd.py --headless \
         --urdf "/workspace/taurus/$URDF_REL" \
-        --usd_dir /workspace/taurus/Taurus_USD_v7/usd
+        --usd_dir "/workspace/taurus/$USD_DIR/usd"
