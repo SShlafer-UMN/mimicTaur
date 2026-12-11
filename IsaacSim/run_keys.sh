@@ -2,13 +2,13 @@
 # Keyboard control of the Taurus in the Isaac Sim GUI.
 # Run from a terminal inside an Open OnDemand Desktop session on a GPU node.
 #   ./run_keys.sh
-#   USD_REL=Taurus_USD_v5/usd/taurus.usd ./run_keys.sh
+#   USD_REL=Taurus_USD_v6/usd/taurus.usd ./run_keys.sh
 #   ./run_keys.sh --step 5 --left j1,j2,j3 --right j4,j5,j6
 set -euo pipefail
 
 PROJ="$HOME/mimicTaur/IsaacSim"
 SIF="$PROJ/isaac-lab_2.3.2.sif"
-USD_REL="${USD_REL:-Taurus_USD_v5/usd/taurus.usd}"
+USD_REL="${USD_REL:-Taurus_USD_v7/usd/taurus.usd}"
 
 LOCAL="/scratch.local/$USER/taurus-isaac"
 CACHE="$LOCAL/isaac-cache"
