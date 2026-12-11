@@ -1,0 +1,917 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="Attempt_7">
+  <link
+    name="Base_Link">
+    <inertial>
+      <origin
+        xyz="0.0595904736065514 -3.44983668909895E-10 -0.00155368451679967"
+        rpy="0 0 0" />
+      <mass
+        value="5.82371205295349" />
+      <inertia
+        ixx="0.00830776252105995"
+        ixy="4.21866073975138E-11"
+        ixz="-0.000112784824304352"
+        iyy="0.0209740222843435"
+        iyz="4.99387267242954E-12"
+        izz="0.0161541783943665" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/Base_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/Base_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="L_Shoulder">
+    <inertial>
+      <origin
+        xyz="-0.000272648085499066 0.0455216199858719 -0.00386132699147113"
+        rpy="0 0 0" />
+      <mass
+        value="0.454037284496225" />
+      <inertia
+        ixx="0.00192422771925192"
+        ixy="9.85552172649684E-06"
+        ixz="-2.5459212961459E-05"
+        iyy="0.000716337815457067"
+        iyz="0.000139721641769231"
+        izz="0.00156462040210231" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Shoulder.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Shoulder.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q1L"
+    type="revolute">
+    <origin
+      xyz="0 0.0508 0"
+      rpy="0 0 0" />
+    <parent
+      link="Base_Link" />
+    <child
+      link="L_Shoulder" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="L_UpperArm">
+    <inertial>
+      <origin
+        xyz="0.0298037401712512 -0.00863937629867534 0.00326171924890338"
+        rpy="0 0 0" />
+      <mass
+        value="1.7495353773974" />
+      <inertia
+        ixx="0.00204176768107469"
+        ixy="-0.000527068956131914"
+        ixz="-0.000101409557236903"
+        iyy="0.00238821537485863"
+        iyz="-8.4051508027558E-06"
+        izz="0.00302617788868068" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_UpperArm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_UpperArm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q2L"
+    type="revolute">
+    <origin
+      xyz="0 0.12522 0"
+      rpy="0 0.070405 0" />
+    <parent
+      link="L_Shoulder" />
+    <child
+      link="L_UpperArm" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="L_Elbow">
+    <inertial>
+      <origin
+        xyz="-0.101031968927609 0.00939302026019373 -0.00184628164454823"
+        rpy="0 0 0" />
+      <mass
+        value="0.668483571041733" />
+      <inertia
+        ixx="0.000254554917631281"
+        ixy="3.9071272466749E-05"
+        ixz="-2.36016999835261E-05"
+        iyy="0.00224975360192424"
+        iyz="7.54761920679569E-06"
+        izz="0.00218948489773387" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Elbow.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Elbow.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q3L"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="L_UpperArm" />
+    <child
+      link="L_Elbow" />
+    <axis
+      xyz="0.9921 -0.12548 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="L_Forearm">
+    <inertial>
+      <origin
+        xyz="-2.11441590309211E-05 -0.0314106382575491 -8.83811778071841E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.583009404748866" />
+      <inertia
+        ixx="0.00156688784104602"
+        ixy="-4.23481599219156E-08"
+        ixz="-1.03955965909011E-05"
+        iyy="0.000162466437126577"
+        iyz="-2.58602078350063E-07"
+        izz="0.00152641740068702" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Forearm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Forearm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q4L"
+    type="revolute">
+    <origin
+      xyz="-0.22131 0.00030602 -0.0047637"
+      rpy="2.6349 -1.348 3.1416" />
+    <parent
+      link="L_Elbow" />
+    <child
+      link="L_Forearm" />
+    <axis
+      xyz="-0.972 0 0.23498" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="L_WristBase">
+    <inertial>
+      <origin
+        xyz="3.24014700903152E-08 -0.187580428979129 -1.72154827615678E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.0105233145142057" />
+      <inertia
+        ixx="1.06365129377892E-06"
+        ixy="2.20560692016817E-12"
+        ixz="-2.00737323695409E-07"
+        iyy="1.13130326632227E-06"
+        iyz="-1.22026252320283E-12"
+        izz="6.6474597905168E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_WristBase.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_WristBase.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q5L"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="L_Forearm" />
+    <child
+      link="L_WristBase" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="L_WristCylinder">
+    <inertial>
+      <origin
+        xyz="2.22044604925031E-16 0.00152648616607079 2.77555756156289E-16"
+        rpy="0 0 0" />
+      <mass
+        value="0.00658235846678237" />
+      <inertia
+        ixx="2.49991902759901E-07"
+        ixy="-9.26442286059391E-23"
+        ixz="-4.63221143029695E-23"
+        iyy="2.00264815145288E-07"
+        iyz="-1.02570395956575E-22"
+        izz="2.32327677972746E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_WristCylinder.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_WristCylinder.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q6L"
+    type="revolute">
+    <origin
+      xyz="0 -0.19126 0"
+      rpy="3.1416 -1.1765 0" />
+    <parent
+      link="L_WristBase" />
+    <child
+      link="L_WristCylinder" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="L_Grippers">
+    <inertial>
+      <origin
+        xyz="-2.77555756156289E-16 -0.00763460234623564 2.91433543964104E-16"
+        rpy="0 0 0" />
+      <mass
+        value="0.00812798714357181" />
+      <inertia
+        ixx="6.94833803692437E-07"
+        ixy="-1.19114008207636E-22"
+        ixz="2.15066959263787E-22"
+        iyy="1.9661933473188E-07"
+        iyz="-5.4924792673521E-22"
+        izz="5.76822007291513E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Grippers.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/L_Grippers.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q7L"
+    type="revolute">
+    <origin
+      xyz="0 0.01397 0"
+      rpy="0 0 3.1416" />
+    <parent
+      link="L_WristCylinder" />
+    <child
+      link="L_Grippers" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_Shoulder">
+    <inertial>
+      <origin
+        xyz="0.000268405367057948 -0.04308293562612 -0.00400635365894659"
+        rpy="0 0 0" />
+      <mass
+        value="0.488252917050379" />
+      <inertia
+        ixx="0.00144894833221131"
+        ixy="4.71629772926055E-09"
+        ixz="2.06849071899245E-05"
+        iyy="0.000671586175070776"
+        iyz="-6.31414885657941E-08"
+        izz="0.00114119674323484" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Shoulder.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Shoulder.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q1R"
+    type="revolute">
+    <origin
+      xyz="0 -0.0508 0"
+      rpy="0 0 0" />
+    <parent
+      link="Base_Link" />
+    <child
+      link="R_Shoulder" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_UpperArm">
+    <inertial>
+      <origin
+        xyz="0.0301611593420466 0.00729655822652855 0.00326180218589024"
+        rpy="0 0 0" />
+      <mass
+        value="1.74951667454819" />
+      <inertia
+        ixx="0.00208960924323433"
+        ixy="0.000540438930753143"
+        ixz="-0.00010093122958423"
+        iyy="0.00234038181568066"
+        iyz="1.29346120664899E-05"
+        izz="0.00302618671328077" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_UpperArm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_UpperArm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q2R"
+    type="revolute">
+    <origin
+      xyz="0 -0.12522 0"
+      rpy="0 -0.066835 0" />
+    <parent
+      link="R_Shoulder" />
+    <child
+      link="R_UpperArm" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_Elbow">
+    <inertial>
+      <origin
+        xyz="-0.101352900745123 -0.0048385114750519 -0.00146958117315247"
+        rpy="0 0 0" />
+      <mass
+        value="0.668480087684032" />
+      <inertia
+        ixx="0.000254835586466404"
+        ixy="5.16559959927602E-05"
+        ixz="-7.3542054767686E-07"
+        iyy="0.00224999595015586"
+        iyz="-1.99287015959965E-07"
+        izz="0.00218896103498208" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Elbow.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Elbow.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q3R"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="R_UpperArm" />
+    <child
+      link="R_Elbow" />
+    <axis
+      xyz="0.99672 0.080937 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_Forearm">
+    <inertial>
+      <origin
+        xyz="-1.6555363882946E-05 -0.0314104742855852 -8.94262448805916E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.583006788412898" />
+      <inertia
+        ixx="0.00156782329045861"
+        ixy="-2.64650061785395E-08"
+        ixz="-8.27854849327807E-06"
+        iyy="0.00016246539685892"
+        iyz="-2.63971959482837E-07"
+        izz="0.00152544800649093" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Forearm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Forearm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q4R"
+    type="revolute">
+    <origin
+      xyz="-0.22112 0.0098005 -0.0010475"
+      rpy="0.019063 1.385 3.1416" />
+    <parent
+      link="R_Elbow" />
+    <child
+      link="R_Forearm" />
+    <axis
+      xyz="0.98273 0 -0.18505" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_WristBase">
+    <inertial>
+      <origin
+        xyz="2.791538559338E-08 -0.187580424254374 -1.61528118103327E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.0105233045388896" />
+      <inertia
+        ixx="1.13150713126964E-06"
+        ixy="1.43909415015903E-12"
+        ixz="-9.2861301995008E-08"
+        iyy="1.13130236108264E-06"
+        iyz="-1.37693185299047E-12"
+        izz="5.96888052439304E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_WristBase.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_WristBase.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q5R"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="R_Forearm" />
+    <child
+      link="R_WristBase" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_WristCylinder">
+    <inertial>
+      <origin
+        xyz="0 0.0015265 5.5511E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.0065824" />
+      <inertia
+        ixx="2.3282E-07"
+        ixy="-5.9538E-23"
+        ixz="-2.8983E-09"
+        iyy="2.0026E-07"
+        iyz="-3.0606E-23"
+        izz="2.495E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_WristCylinder.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_WristCylinder.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q6R"
+    type="revolute">
+    <origin
+      xyz="0 -0.19126 0"
+      rpy="0 0 -3.1416" />
+    <parent
+      link="R_WristBase" />
+    <child
+      link="R_WristCylinder" />
+    <axis
+      xyz="0.1664 0 -0.98606" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="R_Grippers">
+    <inertial>
+      <origin
+        xyz="-2.7756E-17 0.0076346 1.9082E-17"
+        rpy="0 0 0" />
+      <mass
+        value="0.008128" />
+      <inertia
+        ixx="6.9483E-07"
+        ixy="2.4939E-22"
+        ixz="3.5378E-23"
+        iyy="1.9662E-07"
+        iyz="3.5207E-23"
+        izz="5.7682E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Grippers.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.86667 0.9098 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/R_Grippers.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="q7R"
+    type="revolute">
+    <origin
+      xyz="0 0.01397 0"
+      rpy="0 1.4036 0" />
+    <parent
+      link="R_WristCylinder" />
+    <child
+      link="R_Grippers" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Head">
+    <inertial>
+      <origin
+        xyz="-0.015598909035859 -1.01171509947175E-16 0.087942011185226"
+        rpy="0 0 0" />
+      <mass
+        value="1.82797474856498" />
+      <inertia
+        ixx="0.00409787096221964"
+        ixy="-2.19758210330197E-18"
+        ixz="-8.10698623812331E-05"
+        iyy="0.00135874051057473"
+        iyz="-5.98759631112223E-19"
+        izz="0.00435864684062015" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/Head.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Attempt_7/meshes/Head.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="qHead"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="Base_Link" />
+    <child
+      link="Head" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="0"
+      upper="1"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>
