@@ -1,0 +1,8 @@
+roboticstoolbox-python==1.5.0
+spatialmath-python==1.1.19
+spatialgeometry==1.4.2
+swift-sim==2.2.0
+numpy
+scipy
+matplotlib
+trimesh
